@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5fbfc">
+  <meta name="referrer" content="no-referrer">
+  <title>Student account · MedQBank</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./auth-portal.js" type="module"></script>
+</head>
+<body class="account-page">
+  <header class="portal-header">
+    <a class="brand" href="./"><img src="./icon.svg" alt="" width="36" height="36"><span>MedQBank</span></a>
+    <a class="button outline" href="./">Back to Home</a>
+  </header>
+  <main class="portal-area">
+    <div class="surface portal-card">
+      <p class="portal-kicker">Student account</p>
+      <h1 id="portal-title">Sign in</h1>
+      <p id="portal-desc">Use your email to sign in to MedQBank.</p>
+      <div class="portal-switch" id="portal-switch" aria-label="Account action">
+        <button type="button" data-mode="signin" aria-pressed="true">Sign in</button>
+        <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+      <form id="portal-form">
+        <fieldset id="portal-fields" disabled>
+          <label class="field" id="portal-email-label">Email address
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="field" id="portal-password-label"><span id="portal-password-title">Password</span>
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="button primary" id="portal-submit">Sign in</button>
+        </fieldset>
+      </form>
+      <div id="portal-feedback" class="portal-feedback" role="status" aria-live="polite"></div>
+      <div class="portal-footer">
+        <button type="button" class="button quiet" id="portal-secondary" data-mode="forgot">Forgot password?</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

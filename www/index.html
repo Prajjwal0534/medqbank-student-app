@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5fbfc">
+  <meta name="description" content="MedQBank student practice workspace.">
+  <title>MedQBank · Student portal</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="app"></div>
+  <template id="public-study">
+    <section class="section" aria-labelledby="study-tools-title">
+      <div class="section-head"><h2 id="study-tools-title">Study tools</h2></div>
+      <div class="preview-tools">
+        <a class="surface preview-tile" href="./auth.html?next=bank" data-access-page="bank">
+          <strong>Question Bank</strong>
+          <span>Browse subjects and practise by chapter or topic.</span>
+        </a>
+        <a class="surface preview-tile" href="./auth.html?next=tests" data-access-page="tests">
+          <strong>Tests</strong>
+          <span>Build a custom test and study in tutor or exam mode.</span>
+        </a>
+        <a class="surface preview-tile" href="./auth.html?next=revision" data-access-page="revision">
+          <strong>Revision</strong>
+          <span>Revisit incorrect answers, bookmarks and questions due for revision.</span>
+        </a>
+        <a class="surface preview-tile" href="./auth.html?next=progress" data-access-page="progress">
+          <strong>Progress</strong>
+          <span>Track questions practised, accuracy and subject progress.</span>
+        </a>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="prep-title">
+      <div class="section-head"><h2 id="prep-title">Preparation tracks</h2></div>
+      <dl class="surface preview-tracks">
+        <div><dt>MBBS</dt><dd>First to Final Professional</dd></div>
+        <div><dt>Indian examinations</dt><dd>NEET PG, INI-CET, FMGE</dd></div>
+        <div><dt>USMLE</dt><dd>Step 1 and Step 2 CK</dd></div>
+        <div><dt>UK examinations</dt><dd>PLAB 1 and UKMLA AKT</dd></div>
+      </dl>
+    </section>
+    <section class="section" aria-labelledby="available-title">
+      <div class="section-head"><h2 id="available-title">Available now</h2></div>
+      <a class="surface preview-tile preview-subject" href="./auth.html?next=bank" data-access-page="bank">
+        <strong>First Professional Anatomy</strong>
+        <span>Text MCQs, image MCQs and short answers</span>
+      </a>
+    </section>
+  </template>
+  <noscript>
+    <main class="portal-area">
+      <section class="surface portal-card">
+        <h1>MedQBank</h1>
+        <p>Question Bank, Tests, Revision and Progress</p>
+        <p>Enable JavaScript to sign in and use your study workspace.</p>
+      </section>
+    </main>
+  </noscript>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <dialog id="dialog"></dialog>
+</body>
+</html>
