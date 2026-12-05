@@ -9,11 +9,11 @@ import android.widget.*;
 import android.view.ViewGroup;
 
 public class MainActivity extends Activity {
-  private static final String HOME="https://medqbankkk.netlify.app/student/";
+  private static final String HOME="https://medqbankkk.netlify.app/";
   private WebView web;
   private boolean allowed(Uri u) {
     return "https".equals(u.getScheme()) && "medqbankkk.netlify.app".equals(u.getHost()) &&
-      (u.getPort()==-1 || u.getPort()==443) && u.getPath()!=null && u.getPath().startsWith("/student/");
+      (u.getPort()==-1 || u.getPort()==443) && u.getPath()!=null && (u.getPath().equals("/") || u.getPath().equals("/index.html") || u.getPath().equals("/auth.html"));
   }
   @Override public void onCreate(Bundle saved) {
     super.onCreate(saved);
@@ -35,6 +35,10 @@ public class MainActivity extends Activity {
           try { startActivity(new Intent(Intent.ACTION_VIEW,u)); } catch(Exception ignored){}
         }
         return true;
+      }
+      @Override public void onPageFinished(WebView v, String url){
+        if(!allowed(Uri.parse(url))) return;
+        v.evaluateJavascript("(function(){if(window.__medStudentGuard)return;window.__medStudentGuard=true;var s=document.createElement('style');s.textContent='.owner-nav,a[href^=\"#/approvals\"]{display:none!important}';document.head.appendChild(s);function guard(){if(location.hash.indexOf('#/approvals')===0)location.replace('#/home');}window.addEventListener('hashchange',guard);guard();})()",null);
       }
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e){
         if(r.isForMainFrame()){
